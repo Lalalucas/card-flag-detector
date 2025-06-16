@@ -1,0 +1,11 @@
+name: Validate README
+
+on: [push, pull_request]
+
+jobs:
+  readme-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Verificar existência do README
+        run: test -f README.md && echo "README.md OK" || exit 1
